@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Motors | Luxury Showroom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090909;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #111;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #b9975b;
+}
+
+.logo {
+    color: #d8b878;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #d8b878;
+}
+
+.menu {
+    display: none;
+    color: #d8b878;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 85vh;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 75px);
+    color: #e4c58b;
+    line-height: 1.15;
+}
+
+.hero p {
+    margin: 22px 0;
+    color: #ddd;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    background: #c7a568;
+    color: #111;
+    padding: 13px 28px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: white;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    color: #d8b878;
+    font-size: 38px;
+}
+
+.section-title p {
+    color: #aaa;
+    margin-top: 10px;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filters button {
+    background: transparent;
+    border: 1px solid #c7a568;
+    color: white;
+    padding: 10px 22px;
+    cursor: pointer;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: #c7a568;
+    color: black;
+}
+
+.search {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto 30px;
+    padding: 13px;
+    background: #171717;
+    border: 1px solid #777;
+    color: white;
+}
+
+.car-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.car-card {
+    background: #171717;
+    border: 1px solid #333;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.car-card:hover {
+    transform: translateY(-8px);
+    border-color: #c7a568;
+}
+
+.car-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.car-info {
+    padding: 20px;
+}
+
+.car-info h3 {
+    font-family: 'Playfair Display', serif;
+    color: #e2c38a;
+    font-size: 23px;
+}
+
+.car-info p {
+    color: #aaa;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.price {
+    color: white !important;
+    font-size: 17px !important;
+}
+
+.about {
+    background: #151515;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: 20px auto;
+    color: #bbb;
+    line-height: 1.9;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.stats h3 {
+    color: #d8b878;
+    font-size: 30px;
+}
+
+.booking {
+    background: linear-gradient(120deg, #171717, #292319);
+}
+
+.booking-form {
+    max-width: 650px;
+    margin: auto;
+    background: #101010;
+    padding: 30px;
+    border: 1px solid #b9975b;
+}
+
+.booking-form h3 {
+    color: #d8b878;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    background: #222;
+    color: white;
+    border: 1px solid #555;
+    font-family: inherit;
+}
+
+.booking-form textarea {
+    resize: vertical;
+}
+
+.booking-form .btn {
+    width: 100%;
+}
+
+#message {
+    margin-top: 15px;
+    color: #d8b878;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #050505;
+    color: #999;
+    border-top: 1px solid #333;
+}
+
+@media(max-width: 750px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #111;
+        padding: 20px;
+    }
+
+    nav.show {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+
+    .stats {
+        gap: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ROYAL MOTORS</div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#cars">Our Cars</a>
+        <a href="#about">About</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Drive Beyond Ordinary</h1>
+        <p>
+            Discover a world of luxury, performance and elegance.
+            Your dream car is waiting for you at Royal Motors.
+        </p>
+        <a href="#cars" class="btn">EXPLORE COLLECTION</a>
+    </div>
+</div>
+
+<section id="cars">
+    <div class="section-title">
+        <h2>Our Exclusive Collection</h2>
+        <p>Experience luxury like never before.</p>
+    </div>
+
+    <input class="search" type="text" id="search"
+    placeholder="Search your dream car..." oninput="searchCars()">
+
+    <div class="filters">
+        <button class="active" onclick="filterCars('all',this)">All Cars</button>
+        <button onclick="filterCars('sports',this)">Sports</button>
+        <button onclick="filterCars('luxury',this)">Luxury</button>
+        <button onclick="filterCars('suv',this)">SUV</button>
+    </div>
+
+    <div class="car-container" id="carContainer">
+
+        <div class="car-card" data-category="sports">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" alt="Porsche sports car">
+            <div class="car-info">
+                <h3>Porsche 911</h3>
+                <p>Sports Car | Automatic | Premium Interior</p>
+                <p class="price">₹1.86 Crore*</p>
+                <button class="btn" onclick="selectCar('Porsche 911')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="car-card" data-category="luxury">
+            <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?w=800" alt="Mercedes luxury car">
+            <div class="car-info">
+                <h3>Mercedes-Benz</h3>
+                <p>Luxury Sedan | Premium Comfort</p>
+                <p class="price">₹1.75 Crore*</p>
+                <button class="btn" onclick="selectCar('Mercedes-Benz')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="car-card" data-category="sports">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800" alt="BMW car">
+            <div class="car-info">
+                <h3>BMW M4</h3>
+                <p>Sports Coupe | High Performance</p>
+                <p class="price">₹1.53 Crore*</p>
+                <button class="btn" onclick="selectCar('BMW M4')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="car-card" data-category="suv">
+            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800" alt="Luxury SUV">
+            <div class="car-info">
+                <h3>Luxury SUV</h3>
+                <p>Premium SUV | Spacious Interior</p>
+                <p class="price">₹95 Lakh*</p>
+                <button class="btn" onclick="selectCar('Luxury SUV')">Book Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-title">
+        <h2>About Royal Motors</h2>
+    </div>
+
+    <p>
+        Royal Motors is a premium luxury car showroom concept
+        designed for people who appreciate elegance, innovation
+        and outstanding driving experiences. Explore our collection
+        and discover your next dream car.
+    </p>
+
+    <div class="stats">
+        <div>
+            <h3>25+</h3>
+            <p>Luxury Models</p>
+        </div>
+        <div>
+            <h3>10+</h3>
+            <p>Premium Brands</p>
+        </div>
+        <div>
+            <h3>100%</h3>
+            <p>Luxury Experience</p>
+        </div>
+    </div>
+</section>
+
+<section class="booking" id="booking">
+    <div class="section-title">
+        <h2>Book Your Dream Car</h2>
+        <p>Schedule a showroom appointment.</p>
+    </div>
+
+    <form class="booking-form" onsubmit="bookCar(event)">
+        <h3>Appointment Details</h3>
+
+        <input type="text" id="name" placeholder="Your Full Name" required>
+
+        <input type="tel" id="phone" placeholder="10-digit Phone Number"
+        pattern="[0-9]{10}" required>
+
+        <select id="car" required>
+            <option value="">Select Your Car</option>
+            <option>Porsche 911</option>
+            <option>Mercedes-Benz</option>
+            <option>BMW M4</option>
+            <option>Luxury SUV</option>
+        </select>
+
+        <input type="date" id="date" required>
+
+        <textarea id="notes" rows="4"
+        placeholder="Additional Message (Optional)"></textarea>
+
+        <button type="submit" class="btn">CONFIRM APPOINTMENT</button>
+
+        <p id="message"></p>
+    </form>
+</section>
+
+<footer id="contact">
+    <h3 class="logo">ROYAL MOTORS</h3>
+    <p>Luxury | Performance | Excellence</p>
+    <p>Contact: info@royalmotors.example</p>
+    <p>© 2026 Royal Motors. Demo Website.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("show");
+}
+
+function filterCars(category, button) {
+    let cards = document.querySelectorAll(".car-card");
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    cards.forEach(card => {
+        if (category === "all" ||
+            card.dataset.category === category) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    document.getElementById("search").value = "";
+}
+
+function searchCars() {
+    let value = document.getElementById("search").value.toLowerCase();
+
+    document.querySelectorAll(".car-card").forEach(card => {
+        let carName = card.querySelector("h3").innerText.toLowerCase();
+
+        card.style.display = carName.includes(value) ? "block" : "none";
+    });
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+}
+
+function selectCar(carName) {
+    document.getElementById("car").value = carName;
+    document.getElementById("booking").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+document.getElementById("date").min =
+    new Date().toISOString().split("T")[0];
+
+function bookCar(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let car = document.getElementById("car").value;
+
+    document.getElementById("message").innerText =
+        "Thank you, " + name +
+        "! Your demo appointment request for " + car +
+        " has been completed.";
+
+    event.target.reset();
+
+    document.getElementById("date").min =
+        new Date().toISOString().split("T")[0];
+}
+</script>
+
+</body>
+</html>
